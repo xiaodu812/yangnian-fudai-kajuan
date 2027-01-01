@@ -421,6 +421,44 @@ box-shadow:0 12px 26px rgba(230,59,46,.38),inset 0 1px 0 rgba(255,255,255,.65);t
 .rules-list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
 .rules-list li{padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.22);border:1px solid var(--glass-brd);
 box-shadow:inset 0 1px 0 rgba(255,255,255,.55);font-size:14px;line-height:1.75;word-break:break-word;white-space:pre-wrap}
+
+/* 使用引导教程（10 步，首次自动弹出，走完不再弹） */
+.tour{position:fixed;inset:0;z-index:200;display:none}
+.tour.open{display:block}
+.tour-ring{position:fixed;z-index:201;border-radius:18px;pointer-events:none;display:none;
+border:3px solid var(--accent);box-shadow:0 0 0 9999px rgba(24,12,44,.55),0 0 0 6px rgba(230,59,46,.28),inset 0 0 0 2px rgba(255,255,255,.7);
+transition:left .3s,top .3s,width .3s,height .3s}
+.tour-ring.show{display:block}
+.tour-dim{position:absolute;inset:0;background:rgba(24,12,44,.55)}
+.tour-dim[hidden]{display:none}
+.tour-card{--glass:rgba(255,255,255,.62);position:fixed;z-index:202;left:50%;transform:translateX(-50%);
+width:min(460px,calc(100% - 28px));border-radius:26px;padding:20px 22px 18px;
+-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);
+animation:tourpop .3s cubic-bezier(.2,1.4,.36,1)}
+html[data-theme="dark"] .tour-card{--glass:rgba(30,24,62,.72)}
+@keyframes tourpop{from{opacity:0;transform:translateX(-50%) translateY(14px) scale(.97)}to{opacity:1;transform:translateX(-50%)}}
+.tour-card.at-bottom{bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.tour-card.at-top{top:calc(14px + env(safe-area-inset-top,0px))}
+.tour-step{font-size:12px;font-weight:900;color:var(--accent);letter-spacing:.08em}
+.tour-card h2{margin:6px 0 0;font-size:20px;font-weight:900;line-height:1.35;word-break:break-word}
+.tour-desc{margin:10px 0 0;color:var(--ink2);font-size:14.5px;line-height:1.75}
+.tour-tip{margin:12px 0 0;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.24);
+border:1px solid var(--glass-brd);box-shadow:inset 0 1px 0 rgba(255,255,255,.55);
+font-size:13px;line-height:1.65;color:var(--ink2)}
+.tour-tip b{color:var(--accent)}
+.tour-dots{display:flex;gap:6px;justify-content:center;margin:16px 0 14px}
+.tour-dots i{width:8px;height:8px;border-radius:99px;background:rgba(120,100,190,.35);transition:all .25s}
+.tour-dots i.on{width:22px;background:var(--accent)}
+.tour-dots i.done{background:rgba(230,59,46,.55)}
+.tour-next{display:block;width:100%;border-radius:999px;padding:15px;font-size:16px;font-weight:900;color:#fff;
+background:linear-gradient(135deg,#ff6a4d,#e63b2e);border:1px solid rgba(255,255,255,.4);
+box-shadow:0 12px 26px rgba(230,59,46,.38),inset 0 1px 0 rgba(255,255,255,.65);transition:transform .15s cubic-bezier(.2,1.6,.36,1)}
+.tour-next:active{transform:scale(.96)}
+@media (max-width:640px){
+.tour-card{padding:17px 18px 15px;border-radius:24px}
+.tour-card h2{font-size:18.5px}
+.tour-desc{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -459,7 +497,7 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.55);font-size:14px;line-height:1.75;w
 <button type="button" class="tool-btn" data-diy="text">羊年文字</button>
 <button type="button" class="tool-btn" data-diy="video">羊年视频</button>
 <button type="button" class="tool-btn" data-diy="rank"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg>羊年排行榜</button>
-<a class="tool-btn" id="qqRankLink" href="https://qq-rank-2026.surge.sh/" target="_blank" rel="noopener" title="QQ排行榜-2026（QQ SVIP周年庆-2026 / QQ SVIP至尊榜-2026）"><svg class="ic" aria-hidden="true"><use href="#i-crown"/></svg>QQ排行榜</a>
+<a class="tool-btn" id="qqRankLink" href="https://qq-rank-2026.surge.sh/" target="_blank" rel="noopener" title="QQ排行榜-2026 (周年庆-至尊榜)"><svg class="ic" aria-hidden="true"><use href="#i-crown"/></svg>QQ排行榜</a>
 <button type="button" class="icon-btn" id="themeToggle" aria-label="切换深浅色">
 <svg class="ic i-sun"><use href="#i-sun"/></svg>
 <svg class="ic i-moon"><use href="#i-moon"/></svg>
@@ -486,6 +524,7 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.55);font-size:14px;line-height:1.75;w
 <h2>羊年福袋-活动汇总</h2>
 <span class="note">活动时间、玩法说明、活动链接、规则链接<br>（羊年福袋）-2027</span>
 <span class="sp" style="flex:1"></span>
+<button type="button" class="btn btn-half" id="tourBtn" aria-label="重播使用引导教程">使用指导</button>
 <button type="button" class="btn btn-half" id="timeModeBtn" aria-pressed="false" aria-label="切换卡片时间显示模式">卡券时间</button>
 <a class="btn btn-half" href="https://static.mie.qq.com/xgame/common/rule/rule_3f9311_7bd8512e.html" target="_blank" rel="noopener">
 QQ羊年福袋-规则-2027 <svg class="ic" style="width:15px;height:15px"><use href="#i-ext"/></svg>
@@ -545,6 +584,7 @@ QQ羊年福袋-2027（跳转QQ官方） <svg class="ic" style="width:15px;height
 <footer class="glass">
 <p style="margin:0 0 8px"><b>共 262 张卡券 · 13 个分类</b>，按卡卷时间整理；重复卡与测试作废卡已标注。</p>
 <p style="margin:0">本页为个人整理，<b>非 QQ 官方页面</b>，不能直接领券；领取与使用请到 QQ 内对应活动，规则与权益以 QQ 官方活动页为准。很多卡看着像免费，实际是折扣券、首月低价或抽奖限量，<b>首月低价/连续包月注意自动续费</b>，开通前看清续费价格。不要在非官方页面输入 QQ 密码或验证码。</p>
+<p style="margin:10px 0 0"><button type="button" class="btn" id="tourBtnFoot" aria-label="重播使用引导教程">使用引导</button></p>
 </footer>
 </main>
 
@@ -668,6 +708,19 @@ QQ羊年福袋-2027（跳转QQ官方） <svg class="ic" style="width:15px;height
 <footer class="sheet-foot">
 <button type="button" class="btn btn-primary" data-rules-close>关闭</button>
 </footer>
+</section>
+</div>
+
+<div class="tour" id="tour" aria-hidden="true">
+<div class="tour-dim" id="tourDim"></div>
+<div class="tour-ring" id="tourRing" aria-hidden="true"></div>
+<section class="tour-card glass at-bottom" id="tourCard" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+<span class="tour-step" id="tourStep">第 1 / 10 步</span>
+<h2 id="tourTitle">欢迎使用羊年福袋-卡券汇总</h2>
+<p class="tour-desc" id="tourDesc" aria-live="polite"></p>
+<p class="tour-tip" id="tourTip"></p>
+<div class="tour-dots" id="tourDots" aria-hidden="true"></div>
+<button type="button" class="tour-next" id="tourNext">下一步</button>
 </section>
 </div>
 
@@ -1017,7 +1070,7 @@ var rl=$("resultLine");
 if(q||state.cat!=="全部"||wave){
 var extra=(q?'，关键词「'+esc(state.q.trim())+'」':"")+(state.cat!=="全部"?"，分类「"+esc(state.cat)+"」":"");
 rl.innerHTML=wave
-?("时段「"+wave[0]+" "+wave[1]+" "+esc(wave[2])+"」，共 <b>"+matched.length+"</b> 张活动卡券"+extra)
+?("「"+wave[0]+" "+wave[1]+" "+esc(wave[2])+"」共 <b>"+matched.length+"</b> 张活动卡券"+extra)
 :("当前显示 <b>"+matched.length+"</b> 张（共 "+CARDS.length+" 张）"+extra);
 rl.classList.add("show");
 }else rl.classList.remove("show");
@@ -1568,6 +1621,113 @@ window.addEventListener("resize",function(){
 clearTimeout(resizeTimer);
 resizeTimer=setTimeout(function(){cacheChipGeo();var b=activeChip();if(b)moveLens(b,false);if(window.__sizeGlassGL)window.__sizeGlassGL()},120);
 },{passive:true});
+
+/* 使用引导教程：首次进入自动弹出，不可跳过/关闭，点「下一步」走完 10 步；
+   完成后 localStorage 标记不再自动弹出；「使用指导」/页脚「使用引导」可重播。 */
+(function(){
+var KEY="yangnian-tour-v2-done";
+var steps=[
+{t:"欢迎使用羊年福袋-卡券汇总",sel:".hero",
+ d:"这里汇总了 262 张卡券，按 13 个分类整理好。活动时间、玩法、每张卡的规则要点都能在这页查到，不用一张张翻。",
+ tip:"跟着点「下一步」走完这 10 步，就知道整页怎么用了。"},
+{t:"活动时间与玩法汇总",sel:"#waves",
+ d:"活动汇总区列了每一波的时间，还有福袋 4 形态、福卡 5 系列和规则要点。点某一波，只看活动时间落在这一波的卡券；再点一次取消。旁边的「卡券时间」按钮可以切换卡片上显示的时间。",
+ tip:"找某一波能领的卡，先点那一波，再往下翻。"},
+{t:"官方活动与规则链接",sel:".panel-head .btn-primary",
+ d:"「QQ羊年福袋-2027（跳转QQ官方）」跳到 QQ 官方活动页领福袋；「QQ羊年福袋-规则-2027」是官方规则。本页只是整理汇总，不能直接领券。",
+ tip:"很多卡是折扣券或首月低价，开通前看清续费价格，注意自动续费。"},
+{t:"快速搜索卡券",sel:".search",
+ d:"在搜索框输入关键词，比如「黄钻」「SVIP」「靓号」，下面立刻只剩命中的卡券。电脑上按「/」键也能直接跳到搜索框，框里有字时点右侧的 × 一键清空。",
+ tip:"搜不到时先清空搜索和分类，再换个短一点的词试试。"},
+{t:"分类目录（支持滑动）",sel:"#chipsScroll",
+ d:"这一排是 13 个分类，左右滑动就能翻，点哪个分类只看哪类，分类名后面的数字是这一类的张数。选中的分类会被一块玻璃透镜罩住。",
+ tip:"分类条可以横向拖动，拖到哪一类松手就切到哪一类。"},
+{t:"卡券卡片信息",sel:".tile",
+ d:"每张卡片上有标题、简短描述和时间，还带小标签：免费、折扣、抽奖限量、已作废等一眼能分清。长按卡片可以复制这张卡的内容。",
+ tip:"带「作废」或划线标题的卡不要再去领，领了也用不了。"},
+{t:"卡券详情弹窗",sel:".tile",
+ d:"点任意一张卡片，会打开它的详情：卡卷描述、卡卷时间、活动时间和一条条规则要点都在里面，底部还能一键复制内容。",
+ tip:"领卡之前先点开看规则，限量、门槛、有效期都在规则里写着。"},
+{t:"预览图片、分享链接与关闭",sel:null,
+ d:"详情页上方可以切换「未领取 / 已领取 / 已使用 / 已过期」四种预览状态，看看卡面长什么样；还能把卡券保存成图片、复制内容发给朋友，点「返回」就回到列表。",
+ tip:"预览只是看样子，真正领取和使用要到 QQ 里的活动完成。"},
+{t:"右上角工具与主题",sel:".topbar",
+ d:"顶栏有四个工具：「羊年文字」「羊年视频」是红包 DIY，填好祝福语生成 QQ 跳转链接；「羊年排行榜」看福气排行；「QQ排行榜」看周年庆至尊榜。最右边的太阳/月亮按钮切换深浅色，往下翻多了右下角还会出现回顶按钮。",
+ tip:"DIY 生成的是 QQ 官方链接，打开后在 QQ 内完成红包。"},
+{t:"页脚与完成教程",sel:"footer",
+ d:"页脚写了注意事项：本页非 QQ 官方页面，领取与使用以 QQ 官方活动页为准，不要在非官方页面输入 QQ 密码或验证码。以后想重看教程，点活动汇总区的「使用指导」或页脚的「使用引导」就能重播。",
+ tip:"教程走完啦，点「开始使用」正式开逛。"}
+];
+var tour=$("tour"),ring=$("tourRing"),dim=$("tourDim"),card=$("tourCard"),
+    stepEl=$("tourStep"),titleEl=$("tourTitle"),descEl=$("tourDesc"),tipEl=$("tourTip"),
+    dotsEl=$("tourDots"),nextBtn=$("tourNext");
+var idx=-1,curTarget=null,rafPending=false;
+dotsEl.innerHTML=steps.map(function(){return "<i></i>"}).join("");
+var dots=dotsEl.children;
+function place(){
+  if(idx<0)return;
+  var el=curTarget;
+  if(!el){ring.classList.remove("show");dim.hidden=false;card.className="tour-card glass at-bottom";return}
+  var r=el.getBoundingClientRect(),pad=6;
+  if(r.width===0&&r.height===0){ring.classList.remove("show");dim.hidden=false;return}
+  dim.hidden=true;ring.classList.add("show");
+  ring.style.left=Math.max(4,r.left-pad)+"px";
+  ring.style.top=Math.max(4,r.top-pad)+"px";
+  ring.style.width=Math.min(window.innerWidth-8,r.width+pad*2)+"px";
+  ring.style.height=(r.height+pad*2)+"px";
+  var centerY=r.top+r.height/2;
+  card.className="tour-card glass "+(centerY>window.innerHeight*0.52?"at-top":"at-bottom");
+}
+function show(i){
+  idx=i;
+  var st=steps[i];
+  stepEl.textContent="第 "+(i+1)+" / "+steps.length+" 步";
+  titleEl.textContent=st.t;
+  descEl.textContent=st.d;
+  tipEl.innerHTML="<b>小提示：</b>"+esc(st.tip);
+  nextBtn.textContent=i===steps.length-1?"开始使用":"下一步";
+  for(var k=0;k<dots.length;k++)dots[k].className=k===i?"on":(k<i?"done":"");
+  curTarget=st.sel?document.querySelector(st.sel):null;
+  if(curTarget&&curTarget.scrollIntoView){
+    try{curTarget.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){curTarget.scrollIntoView()}
+  }
+  place();
+  setTimeout(place,380);
+  setTimeout(place,750);
+  nextBtn.focus({preventScroll:true});
+}
+function start(){
+  tour.classList.add("open");
+  tour.setAttribute("aria-hidden","false");
+  show(0);
+}
+function finish(){
+  try{localStorage.setItem(KEY,"1")}catch(e){}
+  idx=-1;curTarget=null;
+  tour.classList.remove("open");
+  tour.setAttribute("aria-hidden","true");
+  ring.classList.remove("show");
+  window.scrollTo({top:0,behavior:"smooth"});
+  toast("教程完成，开始使用吧");
+}
+nextBtn.addEventListener("click",function(){
+  vib(20);
+  if(idx>=steps.length-1)finish();
+  else show(idx+1);
+});
+function onScrollResize(){
+  if(idx<0||rafPending)return;
+  rafPending=true;
+  requestAnimationFrame(function(){rafPending=false;place()});
+}
+window.addEventListener("scroll",onScrollResize,{passive:true});
+window.addEventListener("resize",onScrollResize,{passive:true});
+$("tourBtn").addEventListener("click",function(){vib(20);start()});
+$("tourBtnFoot").addEventListener("click",function(){vib(20);start()});
+var done=false;
+try{done=localStorage.getItem(KEY)==="1"}catch(e){}
+if(!done)setTimeout(start,650);
+})();
 </script>
 </body>
 </html>
