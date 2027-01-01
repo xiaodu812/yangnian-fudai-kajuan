@@ -422,7 +422,7 @@ box-shadow:0 12px 26px rgba(230,59,46,.38),inset 0 1px 0 rgba(255,255,255,.65);t
 .rules-list li{padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.22);border:1px solid var(--glass-brd);
 box-shadow:inset 0 1px 0 rgba(255,255,255,.55);font-size:14px;line-height:1.75;word-break:break-word;white-space:pre-wrap}
 
-/* 使用引导教程（10 步，首次自动弹出，走完不再弹） */
+/* 使用指导（10 步，首次自动弹出，走完不再弹） */
 .tour{position:fixed;inset:0;z-index:200;display:none}
 .tour.open{display:block}
 .tour-ring{position:fixed;z-index:201;border-radius:18px;pointer-events:none;display:none;
@@ -524,7 +524,7 @@ box-shadow:0 12px 26px rgba(230,59,46,.38),inset 0 1px 0 rgba(255,255,255,.65);t
 <h2>羊年福袋-活动汇总</h2>
 <span class="note">活动时间、玩法说明、活动链接、规则链接<br>（羊年福袋）-2027</span>
 <span class="sp" style="flex:1"></span>
-<button type="button" class="btn btn-half" id="tourBtn" aria-label="重播使用引导教程">使用指导</button>
+<button type="button" class="btn btn-half" id="tourBtn" aria-label="重播使用指导">使用指导</button>
 <button type="button" class="btn btn-half" id="timeModeBtn" aria-pressed="false" aria-label="切换卡片时间显示模式">卡券时间</button>
 <a class="btn btn-half" href="https://static.mie.qq.com/xgame/common/rule/rule_3f9311_7bd8512e.html" target="_blank" rel="noopener">
 QQ羊年福袋-规则-2027 <svg class="ic" style="width:15px;height:15px"><use href="#i-ext"/></svg>
@@ -584,7 +584,7 @@ QQ羊年福袋-2027（跳转QQ官方） <svg class="ic" style="width:15px;height
 <footer class="glass">
 <p style="margin:0 0 8px"><b>共 262 张卡券 · 13 个分类</b>，按卡卷时间整理；重复卡与测试作废卡已标注。</p>
 <p style="margin:0">本页为个人整理，<b>非 QQ 官方页面</b>，不能直接领券；领取与使用请到 QQ 内对应活动，规则与权益以 QQ 官方活动页为准。很多卡看着像免费，实际是折扣券、首月低价或抽奖限量，<b>首月低价/连续包月注意自动续费</b>，开通前看清续费价格。不要在非官方页面输入 QQ 密码或验证码。</p>
-<p style="margin:10px 0 0"><button type="button" class="btn" id="tourBtnFoot" aria-label="重播使用引导教程">使用引导</button></p>
+<p style="margin:10px 0 0"><button type="button" class="btn" id="tourBtnFoot" aria-label="重播使用指导">使用指导</button></p>
 </footer>
 </main>
 
@@ -1622,17 +1622,17 @@ clearTimeout(resizeTimer);
 resizeTimer=setTimeout(function(){cacheChipGeo();var b=activeChip();if(b)moveLens(b,false);if(window.__sizeGlassGL)window.__sizeGlassGL()},120);
 },{passive:true});
 
-/* 使用引导教程：首次进入自动弹出，不可跳过/关闭，点「下一步」走完 10 步；
-   完成后 localStorage 标记不再自动弹出；「使用指导」/页脚「使用引导」可重播。 */
+/* 使用指导：首次进入自动弹出，不可跳过/关闭，点「下一步」走完 10 步；
+   完成后 localStorage 标记不再自动弹出；「使用指导」/页脚「使用指导」可重播。 */
 (function(){
 var KEY="yangnian-tour-v2-done";
 var steps=[
 {t:"欢迎使用羊年福袋-卡券汇总",sel:".hero",
  d:"这里汇总了 262 张卡券，按 13 个分类整理好。活动时间、玩法、每张卡的规则要点都能在这页查到，不用一张张翻。",
- tip:"跟着点「下一步」走完这 10 步，就知道整页怎么用了。"},
+ tip:"首次进入需走完 10 步使用指导，完成后不再弹出"},
 {t:"活动时间与玩法汇总",sel:"#waves",
  d:"活动汇总区列了每一波的时间，还有福袋 4 形态、福卡 5 系列和规则要点。点某一波，只看活动时间落在这一波的卡券；再点一次取消。旁边的「卡券时间」按钮可以切换卡片上显示的时间。",
- tip:"找某一波能领的卡，先点那一波，再往下翻。"},
+ tip:"「使用指导」可在完成后重播"},
 {t:"官方活动与规则链接",sel:".panel-head .btn-primary",
  d:"「QQ羊年福袋-2027（跳转QQ官方）」跳到 QQ 官方活动页领福袋；「QQ羊年福袋-规则-2027」是官方规则。本页只是整理汇总，不能直接领券。",
  tip:"很多卡是折扣券或首月低价，开通前看清续费价格，注意自动续费。"},
@@ -1654,9 +1654,9 @@ var steps=[
 {t:"右上角工具与主题",sel:".topbar",
  d:"顶栏有四个工具：「羊年文字」「羊年视频」是红包 DIY，填好祝福语生成 QQ 跳转链接；「羊年排行榜」看福气排行；「QQ排行榜」看周年庆至尊榜。最右边的太阳/月亮按钮切换深浅色，往下翻多了右下角还会出现回顶按钮。",
  tip:"DIY 生成的是 QQ 官方链接，打开后在 QQ 内完成红包。"},
-{t:"页脚与完成教程",sel:"footer",
- d:"页脚写了注意事项：本页非 QQ 官方页面，领取与使用以 QQ 官方活动页为准，不要在非官方页面输入 QQ 密码或验证码。以后想重看教程，点活动汇总区的「使用指导」或页脚的「使用引导」就能重播。",
- tip:"教程走完啦，点「开始使用」正式开逛。"}
+{t:"页脚与完成使用指导",sel:"footer",
+ d:"页脚写了注意事项：本页非 QQ 官方页面，领取与使用以 QQ 官方活动页为准，不要在非官方页面输入 QQ 密码或验证码。以后想重看使用指导，点活动汇总区的「使用指导」或页脚的「使用指导」就能重播。",
+ tip:"左上角图标 / 活动汇总「使用指导」/ 页脚「使用指导」均可重播"}
 ];
 var tour=$("tour"),ring=$("tourRing"),dim=$("tourDim"),card=$("tourCard"),
     stepEl=$("tourStep"),titleEl=$("tourTitle"),descEl=$("tourDesc"),tipEl=$("tourTip"),
@@ -1708,7 +1708,7 @@ function finish(){
   tour.setAttribute("aria-hidden","true");
   ring.classList.remove("show");
   window.scrollTo({top:0,behavior:"smooth"});
-  toast("教程完成，开始使用吧");
+  toast("使用指导完成，开始使用吧");
 }
 nextBtn.addEventListener("click",function(){
   vib(20);
