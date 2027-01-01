@@ -71,9 +71,10 @@ border-radius:999px;padding:8px 10px 8px 18px;display:flex;align-items:center;ga
 .brand{font-weight:900;font-size:16px;letter-spacing:.02em;white-space:nowrap;flex:none}
 .brand em{font-style:normal;color:var(--accent)}
 .topbar .sp{flex:1;min-width:0}
-.tool-btn{border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;background:var(--glass2);
+.tool-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;background:var(--glass2);
 border:1px solid var(--glass-brd);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 1px 0 1px rgba(255,130,170,.3),inset -1px 0 1px rgba(110,195,255,.34);white-space:nowrap;flex:none;transition:transform .16s cubic-bezier(.2,1.6,.36,1)}
 .tool-btn:active{transform:scale(.92)}
+.tool-btn .ic{width:15px;height:15px}
 .icon-btn{width:40px;height:40px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--glass2);transition:transform .16s cubic-bezier(.2,1.6,.36,1)}
 .icon-btn:active{transform:scale(.88)}
 .icon-btn{
@@ -294,12 +295,13 @@ opacity:0;pointer-events:none;transition:.28s;max-width:calc(100% - 40px);text-a
 
 @media (max-width:640px){
 .wrap{padding:16px 12px 84px}
-/* 手机顶栏两行：标题+完整正圆切换 / 两个红包等宽；顶栏随页滚走，工具栏吸顶 */
+/* 手机顶栏：标题+完整正圆切换 / 四个工具 2×2 等宽；顶栏随页滚走，工具栏吸顶 */
 .topbar{position:relative;top:auto;width:calc(100% - 16px);margin-top:8px;padding:10px;border-radius:24px;flex-wrap:wrap;gap:8px}
 .brand{order:1;flex:1 1 calc(100% - 46px);min-width:0;font-size:15.5px}
 .topbar .sp{display:none}
 #themeToggle{order:2;width:38px;height:38px;flex:none}
-.tool-btn{order:3;flex:1 1 calc(50% - 4px);min-width:0;padding:9px 10px;font-size:13.5px;text-align:center;min-height:40px}
+.tool-btn{order:3;flex:1 1 calc(50% - 4px);min-width:0;padding:9px 6px;font-size:13.5px;text-align:center;min-height:40px}
+.diy-tabs button{padding:10px 4px;font-size:13.5px}
 .hero{gap:12px;margin:10px 2px 16px;align-items:flex-start}
 .hero-icon{width:50px;height:50px;border-radius:16px}
 .hero-icon .ic{width:27px;height:27px}
@@ -454,8 +456,10 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.55);font-size:14px;line-height:1.75;w
 <canvas class="glass-gl" id="topbarGL" aria-hidden="true"></canvas>
 <span class="brand"><em>羊年福袋</em>-卡券汇总</span>
 <span class="sp"></span>
-<button type="button" class="tool-btn" data-diy="text">文字红包</button>
-<button type="button" class="tool-btn" data-diy="video">视频红包</button>
+<button type="button" class="tool-btn" data-diy="text">羊年文字</button>
+<button type="button" class="tool-btn" data-diy="video">羊年视频</button>
+<button type="button" class="tool-btn" data-diy="rank"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg>羊年排行榜</button>
+<a class="tool-btn" id="qqRankLink" href="https://qq-rank-2026.surge.sh/" target="_blank" rel="noopener" title="QQ排行榜-2026（QQ SVIP周年庆-2026 / QQ SVIP至尊榜-2026）"><svg class="ic" aria-hidden="true"><use href="#i-crown"/></svg>QQ排行榜</a>
 <button type="button" class="icon-btn" id="themeToggle" aria-label="切换深浅色">
 <svg class="ic i-sun"><use href="#i-sun"/></svg>
 <svg class="ic i-moon"><use href="#i-moon"/></svg>
@@ -577,23 +581,28 @@ QQ羊年福袋-2027（跳转QQ官方） <svg class="ic" style="width:15px;height
 <section class="sheet glass" role="dialog" aria-modal="true" aria-labelledby="diyTitle">
 <header class="sheet-head" id="diyHead">
 <div class="grab"></div>
-<span class="sheet-cat">QQ 羊年红包 DIY</span>
+<span class="sheet-cat" id="diyCat">QQ 羊年红包 DIY</span>
 <h2 id="diyTitle">文字红包</h2>
 </header>
 <div class="sheet-body">
-<div class="diy-tabs" role="tablist" aria-label="红包类型">
+<div class="diy-tabs" role="tablist" aria-label="DIY 类型">
 <button type="button" data-diy-tab="text" class="on">文字红包</button>
 <button type="button" data-diy-tab="video">视频红包</button>
+<button type="button" data-diy-tab="rank">羊年排行榜</button>
 </div>
-<div class="field">
+<div class="field" id="diyMoneyWrap">
 <label for="diyMoney">金额（元）</label>
-<input id="diyMoney" type="number" inputmode="decimal" min="0.01" step="0.01" value="1">
+<input id="diyMoney" type="number" inputmode="decimal" min="0.01" step="0.01" value="0.01">
 </div>
-<div class="field">
+<div class="field" id="diyCountWrap" hidden>
+<label for="diyCount">次数（次）</label>
+<input id="diyCount" type="number" inputmode="numeric" min="1" step="1" value="1">
+</div>
+<div class="field" id="diyWishWrap">
 <label for="diyWish">祝福语</label>
 <input id="diyWish" type="text" maxlength="30" value="祝您羊年大吉">
 </div>
-<div class="field">
+<div class="field" id="diyLuckyWrap">
 <label for="diyLucky">福气值文案</label>
 <input id="diyLucky" type="text" maxlength="30" value="福气值+1314">
 </div>
@@ -601,7 +610,7 @@ QQ羊年福袋-2027（跳转QQ官方） <svg class="ic" style="width:15px;height
 <label for="diyOut">生成的链接（本地生成，不联网提交）</label>
 <input id="diyOut" type="text" readonly>
 </div>
-<p class="diy-note">生成的是 QQ 官方 club.vip.qq.com 跳转链接，打开后在 QQ 内完成红包；金额与可用性以 QQ 内实际展示为准。</p>
+<p class="diy-note" id="diyNote">生成的是 QQ 官方 club.vip.qq.com 跳转链接，打开后在 QQ 内完成红包；金额与可用性以 QQ 内实际展示为准。</p>
 </div>
 <footer class="sheet-foot">
 <button type="button" class="btn" id="diyCopy"><svg class="ic"><use href="#i-copy"/></svg>复制链接</button>
@@ -1302,17 +1311,30 @@ head.addEventListener("pointercancel",end);
 swipeClose("sheetHead","sheetOverlay");
 swipeClose("diyHead","diyOverlay");
 
-/* 红包 DIY */
+/* 红包 / 排行榜 DIY */
 var diyType="text";
 var DIY_DEFAULTS={
-text:{title:"文字红包",wish:"祝您羊年大吉",lucky:"福气值+1314",score:520},
-video:{title:"视频红包",wish:"恭喜发财，大吉大利",lucky:"红包赠送福气值 +888",score:888}
+text:{cat:"QQ 羊年红包 DIY",title:"文字红包",wish:"祝您羊年大吉",lucky:"福气值+1314",score:520,
+note:"生成的是 QQ 官方 club.vip.qq.com 跳转链接，打开后在 QQ 内完成红包；金额与可用性以 QQ 内实际展示为准。"},
+video:{cat:"QQ 羊年红包 DIY",title:"视频红包",wish:"恭喜发财，大吉大利",lucky:"红包赠送福气值 +888",score:888,
+note:"生成的是 QQ 官方 club.vip.qq.com 跳转链接，打开后在 QQ 内完成红包；金额与可用性以 QQ 内实际展示为准。"},
+rank:{cat:"羊年排行榜",title:"QQ羊年福袋 · 排行榜 DIY",
+note:"生成的是 QQ 官方 club.vip.qq.com 跳转链接，打开后在 QQ 内查看排行榜；次数与展示以 QQ 内实际为准。"}
 };
 function setDiy(type){
 diyType=type;vib(20);
+var isRank=type==="rank";
+$("diyCat").textContent=DIY_DEFAULTS[type].cat;
 $("diyTitle").textContent=DIY_DEFAULTS[type].title;
+$("diyNote").textContent=DIY_DEFAULTS[type].note;
+$("diyMoneyWrap").hidden=isRank;
+$("diyWishWrap").hidden=isRank;
+$("diyLuckyWrap").hidden=isRank;
+$("diyCountWrap").hidden=!isRank;
+if(!isRank){
 $("diyWish").value=DIY_DEFAULTS[type].wish;
 $("diyLucky").value=DIY_DEFAULTS[type].lucky;
+}
 Array.prototype.forEach.call(document.querySelectorAll("[data-diy-tab]"),function(b){
 b.classList.toggle("on",b.dataset.diyTab===type);
 });
@@ -1325,6 +1347,13 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-diy-tab]"),functio
 b.addEventListener("click",function(){setDiy(b.dataset.diyTab)});
 });
 function buildDiyUrl(){
+if(diyType==="rank"){
+var c=String($("diyCount").value||"").trim();
+if(!/^\d+$/.test(c)||parseInt(c,10)<=0){
+toast("请输入正确的次数，如 1 或 88");vib(50);$("diyCount").focus();return null;
+}
+return "https://club.vip.qq.com/transfer?page_name=QQGameCenterSpringAct2027SwipeRecord&bundle_name=spring_act_2027_swipe_record&gc_swipe_record_params=%7B%22v%22:1,%22allCnt%22:"+parseInt(c,10)+"%7D";
+}
 var v=String($("diyMoney").value||"").trim();
 if(!/^\d+(\.\d{1,2})?$/.test(v)||parseFloat(v)<=0){
 toast("请输入正确的金额，如 1 或 0.88");vib(50);$("diyMoney").focus();return null;
@@ -1346,8 +1375,9 @@ return "https://club.vip.qq.com/transfer?bundle_name=spring_act_2027_cash_coupon
 $("diyCopy").addEventListener("click",function(){
 var url=buildDiyUrl();if(!url)return;
 $("diyOut").value=url;$("diyOutWrap").classList.add("show");
-copyText(url,"红包链接已复制");
+copyText(url,diyType==="rank"?"排行榜链接已复制":"红包链接已复制");
 });
+$("qqRankLink").addEventListener("click",function(){vib(20)});
 $("diyGo").addEventListener("click",function(){
 var url=buildDiyUrl();if(!url)return;
 $("diyOut").value=url;$("diyOutWrap").classList.add("show");
