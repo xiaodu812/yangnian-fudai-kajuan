@@ -295,12 +295,12 @@ opacity:0;pointer-events:none;transition:.28s;max-width:calc(100% - 40px);text-a
 
 @media (max-width:640px){
 .wrap{padding:16px 12px 84px}
-/* 手机顶栏：标题+完整正圆切换 / 四个工具 2×2 等宽；顶栏随页滚走，工具栏吸顶 */
+/* 手机顶栏：标题+完整正圆切换 / 三个工具一排等宽；顶栏随页滚走，工具栏吸顶 */
 .topbar{position:relative;top:auto;width:calc(100% - 16px);margin-top:8px;padding:10px;border-radius:24px;flex-wrap:wrap;gap:8px}
 .brand{order:1;flex:1 1 calc(100% - 46px);min-width:0;font-size:15.5px}
 .topbar .sp{display:none}
 #themeToggle{order:2;width:38px;height:38px;flex:none}
-.tool-btn{order:3;flex:1 1 calc(50% - 4px);min-width:0;padding:9px 6px;font-size:13.5px;text-align:center;min-height:40px}
+.tool-btn{order:3;flex:1 1 0;min-width:0;padding:9px 4px;font-size:13px;text-align:center;min-height:40px}
 .diy-tabs button{padding:10px 4px;font-size:13.5px}
 .hero{gap:12px;margin:10px 2px 16px;align-items:flex-start}
 .hero-icon{width:50px;height:50px;border-radius:16px}
@@ -316,7 +316,7 @@ h1{font-size:26px}
 .panel-head .note{flex:1 1 100%;line-height:1.55}
 .panel-head .btn{flex:1 1 100%;justify-content:center;min-width:0;text-align:center}
 .panel-head .sp{display:none}
-.panel-head .btn-half{flex:1 1 0;min-width:0;padding:9px 4px;font-size:13px;white-space:nowrap}
+.panel-head .btn-half{flex:1 1 calc(50% - 5px);min-width:0;padding:9px 4px;font-size:13px;white-space:nowrap;justify-content:center}
 .link-row .btn{flex:1 1 100%;justify-content:center;min-width:0;text-align:center}
 .tiers{grid-template-columns:1fr}
 .waves{grid-template-columns:1fr}
@@ -497,7 +497,6 @@ box-shadow:0 12px 26px rgba(230,59,46,.38),inset 0 1px 0 rgba(255,255,255,.65);t
 <button type="button" class="tool-btn" data-diy="text">羊年文字</button>
 <button type="button" class="tool-btn" data-diy="video">羊年视频</button>
 <button type="button" class="tool-btn" data-diy="rank"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg>羊年排行榜</button>
-<a class="tool-btn" id="qqRankLink" href="https://qq-rank-2026.surge.sh/" target="_blank" rel="noopener" title="QQ排行榜-2026 (周年庆-至尊榜)"><svg class="ic" aria-hidden="true"><use href="#i-crown"/></svg>QQ排行榜</a>
 <button type="button" class="icon-btn" id="themeToggle" aria-label="切换深浅色">
 <svg class="ic i-sun"><use href="#i-sun"/></svg>
 <svg class="ic i-moon"><use href="#i-moon"/></svg>
@@ -1430,7 +1429,6 @@ var url=buildDiyUrl();if(!url)return;
 $("diyOut").value=url;$("diyOutWrap").classList.add("show");
 copyText(url,diyType==="rank"?"排行榜链接已复制":"红包链接已复制");
 });
-$("qqRankLink").addEventListener("click",function(){vib(20)});
 $("diyGo").addEventListener("click",function(){
 var url=buildDiyUrl();if(!url)return;
 $("diyOut").value=url;$("diyOutWrap").classList.add("show");
@@ -1652,7 +1650,7 @@ var steps=[
  d:"详情页上方可以切换「未领取 / 已领取 / 已使用 / 已过期」四种预览状态，看看卡面长什么样；还能把卡券保存成图片、复制内容发给朋友，点「返回」就回到列表。",
  tip:"预览只是看样子，真正领取和使用要到 QQ 里的活动完成。"},
 {t:"右上角工具与主题",sel:".topbar",
- d:"顶栏有四个工具：「羊年文字」「羊年视频」是红包 DIY，填好祝福语生成 QQ 跳转链接；「羊年排行榜」看福气排行；「QQ排行榜」看周年庆至尊榜。最右边的太阳/月亮按钮切换深浅色，往下翻多了右下角还会出现回顶按钮。",
+ d:"顶栏有三个工具：「羊年文字」「羊年视频」是红包 DIY，填好祝福语生成 QQ 跳转链接；「羊年排行榜」看福气排行。最右边的太阳/月亮按钮切换深浅色，往下翻多了右下角还会出现回顶按钮。",
  tip:"DIY 生成的是 QQ 官方链接，打开后在 QQ 内完成红包。"},
 {t:"页脚与完成使用指导",sel:"footer",
  d:"页脚写了注意事项：本页非 QQ 官方页面，领取与使用以 QQ 官方活动页为准，不要在非官方页面输入 QQ 密码或验证码。以后想重看使用指导，点活动汇总区的「使用指导」或页脚的「使用指导」就能重播。",
